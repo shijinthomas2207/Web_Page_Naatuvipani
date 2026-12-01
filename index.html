@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Naattu Vipani Dalava Nagar</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7ef;--surface:#fff;--ink:#17301f;--muted:#5d6b60;--line:#d8e0d2;--accent:#e4572e;--accent-ink:#fff;--head:#1f4d2c;--ok:#1f7a4d;--low:#b45309;--out:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a12;--surface:#172619;--ink:#eaf2e8;--muted:#9db0a0;--line:#2b402f;--head:#0a1a0f;--ok:#4ade80;--low:#fbbf24;--out:#f87171}}
+:root[data-theme="dark"]{--bg:#0f1a12;--surface:#172619;--ink:#eaf2e8;--muted:#9db0a0;--line:#2b402f;--head:#0a1a0f;--ok:#4ade80;--low:#fbbf24;--out:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:10}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--head);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 20px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.3rem;letter-spacing:-.02em;margin-right:auto}
+nav{display:flex;gap:4px}
+nav button,.cartbtn{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;padding:7px 14px;border-radius:6px;cursor:pointer}
+nav button[aria-pressed=true]{background:#fff;color:var(--head)}
+.cartbtn{background:var(--accent);border-color:var(--accent);font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.05;letter-spacing:-.03em;margin:8px 0 6px;font-weight:800}
+h2{margin:28px 0 10px}
+.lead{color:var(--muted);margin:0 0 20px;max-width:60ch}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+input,select{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.tools input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:140px;display:grid;place-items:center;font-size:3rem;overflow:hidden;background:color-mix(in srgb,var(--ok) 12%,var(--surface))}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{margin:0;font-size:1.05rem}
+.sku{color:var(--muted);font-size:.82rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:800;font-size:1.15rem}
+.badge{font-size:.82rem;font-weight:600}
+.ok{color:var(--ok)}.low{color:var(--low)}.out{color:var(--out)}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.danger{background:transparent;border:1px solid var(--out);color:var(--out)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 18px;min-width:140px}
+.stat b{display:block;font-size:1.5rem;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.9rem}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.85rem;color:var(--muted);font-weight:600}
+td input,td select{width:100%;min-width:60px}
+td input.num{width:84px}
+.pic{display:flex;flex-direction:column;gap:4px;align-items:flex-start;width:120px}.pic img,.pic .ph{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-size:1.6rem;background:var(--bg)}.pic input{font-size:.75rem;padding:2px;width:120px}
+.addform{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
+.addform label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+.login{max-width:340px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--surface);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s;z-index:20;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px))}
+aside.open{transform:none}
+aside h2{margin:0 0 10px}
+.items{flex:1;overflow:auto}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:28px;height:28px;border:1px solid var(--line);background:transparent;border-radius:6px;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.2rem;padding:12px 0}
+.cust{display:grid;gap:6px;margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--head);color:#fff;padding:10px 18px;border-radius:8px;z-index:30}
+.hidden{display:none}
+.empty{color:var(--muted);padding:26px;text-align:center}
+@media (prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🥬 Naattu Vipani Dalava Nagar</div>
+  <nav aria-label="Sections">
+    <button id="tabShop" aria-pressed="true">Shop</button>
+    <button id="tabAdmin" aria-pressed="false">Admin</button>
+  </nav>
+  <button class="cartbtn" id="openCart">Cart (<span id="cartCount">0</span>)</button>
+</header>
+
+<main>
+  <section id="shop">
+    <h1>Fresh vegetables, priced today.</h1>
+    <p class="lead">Rates and quantities available are updated by the shop. Pick what you need and place your order.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search vegetables" aria-label="Search vegetables">
+      <select id="cat" aria-label="Category"></select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="admin" class="hidden">
+    <div id="loginBox" class="login">
+      <h1 style="font-size:1.6rem;margin:0">Admin login</h1>
+      <p class="lead" style="margin:0">Enter the admin PIN to edit products, rates and stock.</p>
+      <input id="pin" type="password" inputmode="numeric" placeholder="PIN" aria-label="Admin PIN">
+      <button class="btn" id="loginBtn">Log in</button>
+      <p class="sku" id="pinHint">First time? The starting PIN is 1234. Change it after logging in.</p>
+    </div>
+
+    <div id="adminBox" class="hidden">
+      <h1>Admin</h1>
+      <div class="stats" id="stats"></div>
+
+      <h2 style="margin-top:0">Add a product</h2>
+      <div class="addform">
+        <label>Photo<input id="n-img" type="file" accept="image/*"></label>
+        <label>Name<input id="n-name" placeholder="e.g. Tomato"></label>
+        <label>Category<input id="n-cat" list="cats" placeholder="e.g. Fruit veg"></label>
+        <label>Unit<select id="n-unit"><option>kg</option><option>bunch</option><option>piece</option><option>500 g</option></select></label>
+        <label>Rate (₹ per unit)<input id="n-price" type="number" min="0" step="0.5"></label>
+        <label>Quantity available<input id="n-stock" type="number" min="0" step="0.5"></label>
+        <label>Low-stock alert at<input id="n-low" type="number" min="0" step="0.5" value="5"></label>
+        <button class="btn" id="addBtn">Add product</button>
+      </div>
+      <datalist id="cats"></datalist>
+
+      <h2>Edit products</h2>
+      <p class="sku">Changes save as soon as you edit a field.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Photo</th><th>Name</th><th>Category</th><th>Unit</th><th>Rate (₹)</th><th>Available</th><th>Alert at</th><th></th></tr></thead>
+        <tbody id="adminBody"></tbody>
+      </table></div>
+
+      <h2>Orders</h2>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Order</th><th>Customer</th><th>Time</th><th>Items</th><th>Total</th></tr></thead>
+        <tbody id="orders"></tbody>
+      </table></div>
+
+      <h2>Telegram &amp; Google Sheet</h2>
+      <div class="addform" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+        <label>Apps Script web app URL<input id="i-url" placeholder="https://script.google.com/macros/s/.../exec"></label>
+        <label>Shop key (sent with every order)<input id="i-skey" type="password" autocomplete="off"></label>
+        <label>Admin key (6+ characters, only you know it)<input id="i-akey" type="password" autocomplete="off"></label>
+        <label>Telegram bot token<input id="i-token" type="password" autocomplete="off" placeholder="123456:ABC..."></label>
+        <label>Telegram chat ID<input id="i-chat" placeholder="e.g. 123456789"></label>
+      </div>
+      <p><button class="btn" id="saveSync">Save settings</button> <button class="btn ghost" id="detectChat">Detect chat ID</button> <button class="btn ghost" id="testSync">Send test order</button></p>
+      <p class="sku" id="syncStatus"></p>
+      <label class="sku" for="i-line">Line to paste into the hosted page so customers' phones can send orders</label>
+      <input id="i-line" readonly style="width:100%">
+      <p class="sku">The bot token and admin key go once to your own Google script and are kept there. They are not stored in this page or browser. Message your bot once, then tap Detect chat ID.</p>
+      <h2>Settings</h2>
+      <p>
+        <input id="newPin" type="password" inputmode="numeric" placeholder="New PIN" aria-label="New PIN">
+        <button class="btn ghost" id="savePin">Change PIN</button>
+        <button class="btn ghost" id="logout">Log out</button>
+        <button class="btn danger" id="reset">Reset to sample data</button>
+      </p>
+      <p class="sku">Data and the PIN are stored in this browser only, so this is a starter. For many customers or devices you would need a real backend.</p>
+    </div>
+  </section>
+</main>
+
+<aside id="cart" aria-label="Cart" aria-hidden="true">
+  <h2>Your cart</h2>
+  <div class="items" id="cartItems"></div>
+  <div class="total"><span>Total</span><span id="cartTotal">₹0</span></div>
+  <div class="cust">
+    <input id="cName" placeholder="Your name" aria-label="Your name">
+    <input id="cPhone" type="tel" placeholder="Phone number" aria-label="Phone number">
+  </div>
+  <button class="btn" id="checkout">Place order</button>
+  <button class="btn ghost" id="closeCart" style="margin-top:8px">Keep shopping</button>
+</aside>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script>
+const SEED=[
+ {id:"V1",name:"Tomato",icon:"🍅",cat:"Fruit veg",unit:"kg",price:40,stock:25,low:5},
+ {id:"V2",name:"Onion",icon:"🧅",cat:"Roots",unit:"kg",price:35,stock:60,low:10},
+ {id:"V3",name:"Potato",icon:"🥔",cat:"Roots",unit:"kg",price:30,stock:45,low:10},
+ {id:"V4",name:"Carrot",icon:"🥕",cat:"Roots",unit:"kg",price:55,stock:4,low:5},
+ {id:"V5",name:"Spinach",icon:"🥬",cat:"Leafy",unit:"bunch",price:15,stock:30,low:8},
+ {id:"V6",name:"Brinjal",icon:"🍆",cat:"Fruit veg",unit:"kg",price:48,stock:12,low:5},
+ {id:"V7",name:"Green chilli",icon:"🌶️",cat:"Fruit veg",unit:"500 g",price:20,stock:0,low:4},
+ {id:"V8",name:"Cucumber",icon:"🥒",cat:"Fruit veg",unit:"kg",price:38,stock:18,low:5},
+ {id:"V9",name:"Coriander",icon:"🌿",cat:"Leafy",unit:"bunch",price:10,stock:3,low:6},
+ {id:"V10",name:"Cauliflower",icon:"🥦",cat:"Flowers & stems",unit:"piece",price:42,stock:14,low:4}
+];
+// Fill these two after deploying Code.gs as a web app. Works only when this file is hosted outside claude.ai.
+const ORDER_ENDPOINT="",ORDER_KEY=""; // optional: paste the line from Admin > Telegram & Google Sheet here so every customer's phone uses it
+function cfg(){return{url:ORDER_ENDPOINT||(S.sync&&S.sync.url)||"",key:ORDER_KEY||(S.sync&&S.sync.key)||""}}
+async function call(url,p){const r=await fetch(url,{method:"POST",body:JSON.stringify(p)});return (await r.text()).slice(0,160)}
+function sendOrder(o){const c=cfg();if(!c.url)return;call(c.url,{key:c.key,id:o.id,name:o.name,phone:o.phone,lines:o.lines,total:o.total}).catch(()=>{})}
+const KEY="freshveg-v1";
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
+if(!S||!Array.isArray(S.products))S={products:clone(SEED),cart:{},orders:[],pin:"1234"};
+let admin=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage is full. Remove some photos to save changes.")}}
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const m=480,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.78))};im.src=r.result};r.readAsDataURL(file)})}
+const $=id=>document.getElementById(id);
+const inr=n=>"₹"+(Math.round(n*100)/100).toLocaleString("en-IN");
+const find=id=>S.products.find(p=>p.id===id);
+const step=p=>p.unit==="kg"?0.5:1;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const qty=(n,u)=>n+" "+u;
+function status(p){return p.stock<=0?["Out of stock","out"]:p.stock<=p.low?["Only "+qty(p.stock,p.unit)+" left","low"]:[qty(p.stock,p.unit)+" available","ok"]}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.remove("hidden");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add("hidden"),2400)}
+
+function renderCats(){
+  const cats=[...new Set(S.products.map(p=>p.cat).filter(Boolean))];
+  const cur=$("cat").value;
+  $("cat").innerHTML=["All categories",...cats].map(c=>`<option>${esc(c)}</option>`).join("");
+  if(["All categories",...cats].includes(cur))$("cat").value=cur;
+  $("cats").innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join("");
+}
+function renderShop(){
+  const q=$("q").value.trim().toLowerCase(),c=$("cat").value;
+  const list=S.products.filter(p=>(c==="All categories"||p.cat===c)&&p.name.toLowerCase().includes(q));
+  $("grid").innerHTML=list.length?list.map(p=>{
+    const [t,k]=status(p),n=S.cart[p.id]||0,left=p.stock-n;
+    return `<article class="card"><div class="thumb">${p.img?`<img src="${p.img}" alt="${esc(p.name)}">`:`<span aria-hidden="true">${esc(p.icon||"🥬")}</span>`}</div>
+    <div class="body"><h3>${esc(p.name)}</h3><div class="sku">${esc(p.cat||"")}</div>
+    <div class="row"><span class="price">${inr(p.price)}<small> / ${esc(p.unit)}</small></span></div>
+    <span class="badge ${k}">${t}</span>
+    <button class="btn" data-add="${p.id}" ${left<=0?"disabled":""}>${p.stock<=0?"Out of stock":left<=0?"All in cart":"Add "+step(p)+" "+esc(p.unit)}</button></div></article>`}).join(""):`<div class="empty">No vegetables match. Clear the search to see everything.</div>`;
+}
+function renderCart(){
+  const ids=Object.keys(S.cart).filter(id=>find(id));
+  let total=0,count=0;
+  $("cartItems").innerHTML=ids.length?ids.map(id=>{
+    const p=find(id),n=S.cart[id];total+=p.price*n;count++;
+    return `<div class="item"><div><b>${esc(p.name)}</b><div class="sku">${inr(p.price)} / ${esc(p.unit)} · ${qty(p.stock,p.unit)} available</div></div>
+    <div>${inr(p.price*n)}</div>
+    <div class="qty"><button data-dec="${id}" aria-label="Remove one step">−</button><span>${qty(n,p.unit)}</span><button data-inc="${id}" aria-label="Add one step" ${n+step(p)>p.stock?"disabled":""}>+</button></div>
+    <button class="btn ghost" data-del="${id}" style="justify-self:end;padding:4px 10px">Remove</button></div>`}).join(""):`<div class="empty">Your cart is empty. Add vegetables from the shop.</div>`;
+  $("cartTotal").textContent=inr(total);$("cartCount").textContent=count;$("checkout").disabled=!ids.length;
+}
+function renderAdmin(){
+  const P=S.products,val=P.reduce((a,p)=>a+p.price*p.stock,0);
+  const low=P.filter(p=>p.stock>0&&p.stock<=p.low).length,out=P.filter(p=>p.stock<=0).length;
+  $("stats").innerHTML=[[P.length,"Products"],[inr(val),"Stock value"],[low,"Low stock"],[out,"Out of stock"],[S.orders.length,"Orders"]].map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join("");
+  $("adminBody").innerHTML=P.map(p=>{
+    const k=status(p)[1],units=["kg","bunch","piece","500 g"];
+    return `<tr data-id="${p.id}"><td><div class="pic">${p.img?`<img src="${p.img}" alt="">`:`<div class="ph">${esc(p.icon||"🥬")}</div>`}<input type="file" accept="image/*" data-f="img" aria-label="Photo for ${esc(p.name)}">${p.img?`<button class="btn ghost" data-rmimg="${p.id}" style="padding:2px 8px;font-size:.75rem">Remove photo</button>`:""}</div></td>
+    <td><input data-f="name" value="${esc(p.name)}" aria-label="Name"></td>
+    <td><input data-f="cat" list="cats" value="${esc(p.cat||"")}" aria-label="Category"></td>
+    <td><select data-f="unit" aria-label="Unit">${units.map(u=>`<option ${u===p.unit?"selected":""}>${u}</option>`).join("")}</select></td>
+    <td><input class="num" type="number" min="0" step="0.5" data-f="price" value="${p.price}" aria-label="Rate"></td>
+    <td><input class="num ${k}" type="number" min="0" step="0.5" data-f="stock" value="${p.stock}" aria-label="Quantity available"></td>
+    <td><input class="num" type="number" min="0" step="0.5" data-f="low" value="${p.low}" aria-label="Low-stock alert"></td>
+    <td><button class="btn danger" data-delp="${p.id}">Delete</button></td></tr>`}).join("");
+  $("orders").innerHTML=S.orders.length?S.orders.slice().reverse().map(o=>`<tr><td>${o.id}</td><td>${esc(o.name||"–")}<div class="sku">${esc(o.phone||"")}</div></td><td>${new Date(o.t).toLocaleString("en-IN")}</td><td>${o.lines.map(l=>esc(l.n)+" × "+l.q+" "+esc(l.u)).join(", ")}</td><td>${inr(o.total)}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">No orders yet. Orders placed in the shop will appear here.</td></tr>`;
+}
+function refreshAdmin(){$("loginBox").classList.toggle("hidden",admin);$("adminBox").classList.toggle("hidden",!admin);if(admin){renderAdmin();fillSync()}}
+function all(){save();renderCats();renderShop();renderCart();if(admin)renderAdmin()}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.add){const p=find(d.add),n=S.cart[p.id]||0;if(n+step(p)<=p.stock){S.cart[p.id]=n+step(p);toast(p.name+" added");all()}else toast("Only "+qty(p.stock,p.unit)+" available")}
+  if(d.inc){const p=find(d.inc);if(S.cart[p.id]+step(p)<=p.stock){S.cart[p.id]+=step(p);all()}}
+  if(d.dec){const p=find(d.dec);S.cart[p.id]-=step(p);if(S.cart[p.id]<=0)delete S.cart[p.id];all()}
+  if(d.del){delete S.cart[d.del];all()}
+  if(d.rmimg){find(d.rmimg).img="";all()}
+  if(d.delp&&confirm("Delete this product?")){S.products=S.products.filter(p=>p.id!==d.delp);delete S.cart[d.delp];all()}
+});
+document.addEventListener("change",e=>{
+  const t=e.target,tr=t.closest("tr[data-id]");if(!tr||!t.dataset.f)return;
+  const p=find(tr.dataset.id),f=t.dataset.f;
+  if(f==="img"){if(t.files[0])shrink(t.files[0]).then(d=>{p.img=d;toast("Photo saved");all()}).catch(()=>toast("Couldn’t read that image"));return}
+  if(["price","stock","low"].includes(f)){const v=parseFloat(t.value);if(isNaN(v)||v<0){toast("Enter a number of 0 or more");renderAdmin();return}p[f]=v}
+  else if(f==="name"&&!t.value.trim()){toast("Name can’t be empty");renderAdmin();return}
+  else p[f]=t.value.trim();
+  if(S.cart[p.id]>p.stock){S.cart[p.id]=p.stock;if(p.stock<=0)delete S.cart[p.id]}
+  toast("Saved");all();
+});
+$("addBtn").onclick=async()=>{
+  const name=$("n-name").value.trim(),price=parseFloat($("n-price").value),stock=parseFloat($("n-stock").value);
+  if(!name||isNaN(price)||isNaN(stock)||price<0||stock<0){toast("Add a name, a rate and a quantity");return}
+  S.products.push({id:"V"+Date.now(),name,icon:"🥬",img:$("n-img").files[0]?await shrink($("n-img").files[0]).catch(()=>""):"",cat:$("n-cat").value.trim()||"Other",unit:$("n-unit").value,price,stock,low:parseFloat($("n-low").value)||0});
+  ["n-name","n-price","n-stock","n-img"].forEach(i=>$(i).value="");toast(name+" added");all();
+};
+$("loginBtn").onclick=()=>{if($("pin").value===S.pin){admin=true;$("pin").value="";refreshAdmin()}else toast("Wrong PIN")};
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});
+$("logout").onclick=()=>{admin=false;refreshAdmin()};
+$("savePin").onclick=()=>{const v=$("newPin").value.trim();if(v.length<4){toast("Use at least 4 digits");return}S.pin=v;$("newPin").value="";save();toast("PIN changed")};
+$("reset").onclick=()=>{if(confirm("Reset all products and orders to sample data?")){const pin=S.pin;S={products:clone(SEED),cart:{},orders:[],pin};all();toast("Sample data restored")}};
+function fillSync(){const c=cfg();$("i-url").value=c.url;$("i-skey").value=c.key;
+  $("i-line").value=c.url?'const ORDER_ENDPOINT="'+c.url+'",ORDER_KEY="'+c.key+'";':"";
+  $("syncStatus").textContent=c.url?"Sync is on: new orders go to your Telegram bot and Google Sheet.":"Sync is off. Enter the web app URL and keys, then Save settings."}
+const noReply="No reply from the script. This works only on the hosted copy, not the claude.ai link. Check the URL and that it is deployed for Anyone.";
+$("saveSync").onclick=async()=>{
+  const url=$("i-url").value.trim(),key=$("i-skey").value.trim();
+  if(!url.startsWith("https://script.google.com/")){toast("Enter the Apps Script web app URL");return}
+  if(!key){toast("Enter a shop key");return}
+  S.sync={url,key};save();
+  try{toast(await call(url,{action:"config",adminKey:$("i-akey").value,sharedKey:key,token:$("i-token").value.trim(),chatId:$("i-chat").value.trim()}))}catch(e){toast(noReply)}
+  $("i-token").value="";fillSync()};
+$("detectChat").onclick=async()=>{
+  const url=$("i-url").value.trim();if(!url){toast("Enter the web app URL first");return}
+  try{const t=await call(url,{action:"detect",adminKey:$("i-akey").value,token:$("i-token").value.trim()});const m=/^chat:(-?[0-9]+)/.exec(t);if(m)$("i-chat").value=m[1];toast(t)}catch(e){toast(noReply)}};
+$("testSync").onclick=async()=>{
+  const url=$("i-url").value.trim(),key=$("i-skey").value.trim();if(!url||!key){toast("Enter the URL and shop key first");return}
+  try{const t=await call(url,{key,id:"TEST",name:"Test order",phone:"",lines:[{n:"Sample item",q:1,u:"kg"}],total:0});toast(t==="ok"?"Test sent. Check Telegram and the Sheet.":t)}catch(e){toast(noReply)}};
+$("openCart").onclick=()=>{$("cart").classList.add("open");$("cart").setAttribute("aria-hidden","false")};
+$("closeCart").onclick=()=>{$("cart").classList.remove("open");$("cart").setAttribute("aria-hidden","true")};
+$("checkout").onclick=()=>{
+  const lines=[];let total=0;
+  for(const id of Object.keys(S.cart)){const p=find(id),n=S.cart[id];
+    if(!p||n>p.stock){toast("Not enough "+(p?p.name:"stock")+". Adjust your cart.");return}
+    lines.push({n:p.name,q:n,u:p.unit});total+=p.price*n}
+  if(!lines.length)return;
+  if(!$("cName").value.trim()){toast("Enter your name");return}
+  for(const id of Object.keys(S.cart))find(id).stock-=S.cart[id];
+  const id="ORD-"+(1001+S.orders.length);
+  S.orders.push({id,t:Date.now(),lines,total,name:$("cName").value.trim(),phone:$("cPhone").value.trim()});sendOrder(S.orders[S.orders.length-1]);S.cart={};
+  $("closeCart").click();
+  toast("Order "+id+" placed. Stock updated.");all();
+};
+["q","cat"].forEach(i=>$(i).addEventListener("input",renderShop));
+function tab(v){$("shop").classList.toggle("hidden",v!=="shop");$("admin").classList.toggle("hidden",v!=="admin");
+  $("tabShop").setAttribute("aria-pressed",v==="shop");$("tabAdmin").setAttribute("aria-pressed",v==="admin");if(v==="admin")refreshAdmin()}
+$("tabShop").onclick=()=>tab("shop");$("tabAdmin").onclick=()=>tab("admin");
+all();
+</script>
+</body>
+</html>
